@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     )
     atlas_data_dir: Path = ROOT / ".atlas"
     atlas_database_url: str | None = None
+    atlas_frontend_dir: Path | None = None
     atlas_cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
     atlas_environment: Literal["development", "production", "test"] = "development"
     atlas_owner_token: SecretStr | None = None

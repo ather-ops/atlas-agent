@@ -70,7 +70,11 @@ class Guards:
                 scope, receive, send
             )
 
-        if self.settings.atlas_owner_token and scope["path"] != "/api/v1/health":
+        if (
+            self.settings.atlas_owner_token
+            and scope["path"].startswith("/api/")
+            and scope["path"] != "/api/v1/health"
+        ):
             expected = base64.b64encode(
                 ("atlas:" + self.settings.atlas_owner_token.get_secret_value()).encode()
             ).decode()

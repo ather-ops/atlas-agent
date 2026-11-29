@@ -18,3 +18,5 @@ services:
         value: "[]"
       - key: ATLAS_DATA_DIR
         value: /var/lib/atlas
+      - key: ATLAS_FRONTEND_DIR
+        value: /app/frontend/dist

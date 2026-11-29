@@ -29,6 +29,22 @@ def send(c, message, **extras):
     return [json.loads(line[6:]) for line in r.text.splitlines() if line.startswith("data: ")]
 
 
+def test_frontend_is_served_with_owner_auth(tmp_path):
+    dist = tmp_path / "dist"
+    dist.mkdir()
+    (dist / "index.html").write_text("<div id=\"root\"></div>", encoding="utf-8")
+    cfg = Settings(
+        atlas_data_dir=tmp_path / "data",
+        atlas_frontend_dir=dist,
+        atlas_owner_token="test-owner-token-long-enough",
+        atlas_environment="test",
+        _env_file=None,
+    )
+    with TestClient(create_app(cfg), headers={"X-Atlas-Request": "1"}) as c:
+        assert c.get("/").status_code == 200
+        assert c.get("/api/v1/workspace").status_code == 401
+
+
 def test_persist_regenerate_and_delete(client):
     a = send(client, "calculate 18*4")
     cid = a[0]["conversation_id"]

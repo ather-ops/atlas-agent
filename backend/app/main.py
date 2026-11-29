@@ -76,7 +76,15 @@ def create_app(
     from .api.v1.routes import api
 
     app.include_router(api)
-    dist = (ROOT / "frontend" / "dist").resolve()
+    dist_candidates = [
+        cfg.atlas_frontend_dir,
+        ROOT / "frontend" / "dist",
+        Path(__file__).resolve().parents[3] / "frontend" / "dist",
+    ]
+    dist = next(
+        (candidate.resolve() for candidate in dist_candidates if candidate and (candidate / "index.html").is_file()),
+        (ROOT / "frontend" / "dist").resolve(),
+    )
 
     @app.get("/{path:path}", include_in_schema=False)
     def frontend(path: str):
